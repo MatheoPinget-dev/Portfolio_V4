@@ -15,12 +15,10 @@ export function Manifesto() {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const onRM = () => {
       setReducedMotion(mq.matches);
-      if (mq.matches) setProgress(1);
     };
     mq.addEventListener('change', onRM);
 
     if (mq.matches) {
-      setProgress(1);
       return () => mq.removeEventListener('change', onRM);
     }
 

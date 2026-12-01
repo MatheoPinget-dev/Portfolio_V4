@@ -17,9 +17,13 @@ export function ProjectStickyShowcase({ projects, emptyMessage }: ProjectStickyS
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const slugsKey = projects.map((p) => p.slug).join('|');
+  const [prevSlugsKey, setPrevSlugsKey] = useState(slugsKey);
+  if (prevSlugsKey !== slugsKey) {
+    setPrevSlugsKey(slugsKey);
+    setActiveIdx(0);
+  }
 
   useEffect(() => {
-    setActiveIdx(0);
     cardRefs.current = cardRefs.current.slice(0, projects.length);
   }, [slugsKey, projects.length]);
 

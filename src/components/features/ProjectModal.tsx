@@ -25,8 +25,15 @@ export function ProjectModal() {
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
   const [isClosing, setIsClosing] = useState(false);
   const [switchDir, setSwitchDir] = useState<'open' | 'next' | 'prev'>('open');
+  const [prevSlug, setPrevSlug] = useState<string | undefined>(project?.slug);
   const closeTimerRef = useRef<number | null>(null);
   const scrollBodyRef = useRef<HTMLDivElement>(null);
+
+  if (prevSlug !== project?.slug) {
+    setPrevSlug(project?.slug);
+    setIsClosing(false);
+    setLightboxImage(null);
+  }
 
   const requestClose = useCallback(() => {
     if (isClosing) return;
@@ -54,8 +61,6 @@ export function ProjectModal() {
   );
 
   useEffect(() => {
-    setIsClosing(false);
-    setLightboxImage(null);
     if (closeTimerRef.current !== null) {
       window.clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
