@@ -4,20 +4,21 @@ import {
   Award,
   Download,
   ExternalLink,
+  FileCode2,
   Github,
   Linkedin,
   Mail,
   MapPin,
   Phone,
-  Printer,
   ShieldCheck,
 } from 'lucide-react';
 import { InteractiveTerminal } from '@/components/features/InteractiveTerminal';
 import { usePortfolio } from '@/context/PortfolioContext';
 import { CERTIFICATIONS } from '@/data/certifications';
-import { CV_FILES, PROFILE, SOCIALS } from '@/data/profile';
+import { PROFILE, SOCIALS } from '@/data/profile';
 import { SKILLS_DATA } from '@/data/skills';
-import type { Certification } from '@/types';
+import type { Certification, Lang } from '@/types';
+import { downloadCvLatex } from '@/utils/cvLatex';
 
 function CertBadge({ cert }: { cert: Certification }) {
   const [imgFailed, setImgFailed] = useState(false);
@@ -57,8 +58,24 @@ function CertBadge({ cert }: { cert: Certification }) {
 }
 
 export function CVView() {
-  const { actions, meta } = usePortfolio();
+  const { state, actions, meta } = usePortfolio();
   const { cv, bio, experience, passions, terminal } = meta.t;
+  const [generatingLang, setGeneratingLang] = useState<Lang | null>(null);
+
+  const handleDownloadPdf = async (targetLang: Lang) => {
+    if (generatingLang !== null) return;
+    setGeneratingLang(targetLang);
+    try {
+      const { downloadCvPdf } = await import('@/utils/cvPdf');
+      downloadCvPdf(targetLang);
+    } finally {
+      setGeneratingLang(null);
+    }
+  };
+
+  const handleDownloadTex = () => {
+    downloadCvLatex(state.lang);
+  };
 
   return (
     <div className="pt-28 sm:pt-32 pb-24 bg-[#FAF7F3]">
@@ -74,29 +91,31 @@ export function CVView() {
           </button>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <a
-              href={CV_FILES.fr}
-              download
-              className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-[10px] bg-[#111111] text-[#FAF7F3] text-sm font-medium hover:bg-black transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
-            >
-              <Download size={15} aria-hidden="true" />
-              <span>{cv.downloadFr}</span>
-            </a>
-            <a
-              href={CV_FILES.en}
-              download
-              className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-[10px] border border-[#111111]/20 bg-white text-[#111111] text-sm font-medium hover:border-[#111111] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
-            >
-              <Download size={15} aria-hidden="true" />
-              <span>{cv.downloadEn}</span>
-            </a>
             <button
               type="button"
-              onClick={() => window.print()}
+              disabled={generatingLang !== null}
+              onClick={() => void handleDownloadPdf('fr')}
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-[10px] bg-[#111111] text-[#FAF7F3] text-sm font-medium hover:bg-black disabled:opacity-60 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+            >
+              <Download size={15} aria-hidden="true" />
+              <span>{generatingLang === 'fr' ? cv.generatingPdf : cv.downloadFr}</span>
+            </button>
+            <button
+              type="button"
+              disabled={generatingLang !== null}
+              onClick={() => void handleDownloadPdf('en')}
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-[10px] border border-[#111111]/20 bg-white text-[#111111] text-sm font-medium hover:border-[#111111] disabled:opacity-60 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+            >
+              <Download size={15} aria-hidden="true" />
+              <span>{generatingLang === 'en' ? cv.generatingPdf : cv.downloadEn}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleDownloadTex}
               className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-[10px] border border-[#111111]/20 bg-white text-[#111111] text-sm font-medium hover:border-[#111111] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
             >
-              <Printer size={15} aria-hidden="true" />
-              <span>{cv.print}</span>
+              <FileCode2 size={15} aria-hidden="true" />
+              <span>{cv.downloadTex}</span>
             </button>
           </div>
         </div>

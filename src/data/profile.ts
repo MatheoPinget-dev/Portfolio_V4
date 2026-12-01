@@ -8,11 +8,6 @@ export const SOCIALS: SocialLink[] = [
 export const CALENDAR_URL = 'https://cal.com/matheo-pinget-xadubu';
 export const CREDLY_URL = 'https://www.credly.com/users/matheo-pinget';
 
-export const CV_FILES = {
-  fr: '/files/CV ATS Matheo Pinget FR.pdf',
-  en: '/files/CV ATS Matheo Pinget EN.pdf',
-} as const;
-
 export const PROFILE = {
   name: 'Mathéo Pinget',
   initials: 'MP',
