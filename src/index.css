@@ -1,0 +1,553 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #faf7f3;
+  --ink: #111111;
+  --ink-muted: rgba(17, 17, 17, 0.5);
+  --line-light: rgba(17, 17, 17, 0.12);
+
+  --duration-exit: 150ms;
+  --duration-enter: 210ms;
+  --duration-move: 360ms;
+}
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    color-scheme: light;
+    font-family: 'Archivo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  section[id] {
+    scroll-margin-top: 96px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(17, 17, 17, 0.12);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.content-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 720px;
+}
+
+/* ==========================================================================
+   Reference Motion Effects (3D Slant, Float, Blur Reveal, Rolling Text)
+   ========================================================================== */
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes float-star {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(6deg);
+  }
+}
+
+@keyframes float-bolt {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(10px) rotate(-5deg);
+  }
+}
+
+.animate-float-star {
+  animation: float-star 5.5s ease-in-out infinite;
+}
+
+.animate-float-bolt {
+  animation: float-bolt 6.2s ease-in-out infinite;
+}
+
+.blur-reveal {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(24px);
+  transition:
+    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, filter, transform;
+}
+
+.blur-reveal[data-visible='true'] {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0px);
+}
+
+.rolling-char {
+  display: inline-block;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .rolling-char,
+.group:focus-visible .rolling-char {
+  transform: translateY(-100%);
+}
+
+/* Editorial 3D slant cards on desktop (matches reference testimonials band) */
+@media (min-width: 1024px) {
+  .slant-card {
+    transform: perspective(1000px) rotateY(10deg);
+    transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .slant-card:hover {
+    transform: perspective(1000px) rotateY(0deg) translateY(-6px);
+  }
+}
+
+/* Hero initial entrance (once on load) */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0px);
+  }
+}
+
+[data-enter] {
+  animation: hero-enter 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ==========================================================================
+   React 19.3 View Transitions — CSS Recipes
+   ========================================================================== */
+
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vt-slide {
+  from {
+    translate: var(--slide-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root) {
+  display: none;
+}
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(persistent-nav) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(persistent-nav) {
+  display: none;
+}
+::view-transition-new(persistent-nav) {
+  animation: none;
+}
+
+::view-transition-old(.nav-forward) {
+  --slide-offset: -48px;
+  animation:
+    var(--duration-exit) ease-in both vt-fade reverse,
+    var(--duration-move) ease-in-out both vt-slide reverse;
+}
+::view-transition-new(.nav-forward) {
+  --slide-offset: 48px;
+  animation:
+    var(--duration-enter) ease-out var(--duration-exit) both vt-fade,
+    var(--duration-move) ease-in-out both vt-slide;
+}
+
+::view-transition-old(.nav-back) {
+  --slide-offset: 48px;
+  animation:
+    var(--duration-exit) ease-in both vt-fade reverse,
+    var(--duration-move) ease-in-out both vt-slide reverse;
+}
+::view-transition-new(.nav-back) {
+  --slide-offset: -48px;
+  animation:
+    var(--duration-enter) ease-out var(--duration-exit) both vt-fade,
+    var(--duration-move) ease-in-out both vt-slide;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: var(--duration-move);
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Project Modal & Detail Reveal Choreography (Editorial Paper/Ink)
+   ========================================================================== */
+
+@keyframes modal-backdrop-in {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(8px);
+  }
+}
+
+@keyframes modal-backdrop-out {
+  from {
+    opacity: 1;
+    backdrop-filter: blur(8px);
+  }
+  to {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+}
+
+@keyframes modal-sheet-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(28px) scale(0.972);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes modal-sheet-out {
+  from {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0px) scale(1);
+  }
+  to {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(18px) scale(0.985);
+  }
+}
+
+@keyframes modal-hero-settle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes modal-stagger-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0px);
+  }
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-backdrop-enter {
+  animation: modal-backdrop-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.modal-backdrop-exit {
+  animation: modal-backdrop-out 220ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.modal-sheet-enter {
+  animation: modal-sheet-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.modal-sheet-exit {
+  animation: modal-sheet-out 220ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.modal-hero-settle {
+  animation: modal-hero-settle 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.modal-stagger-1 {
+  animation: modal-stagger-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.modal-stagger-2 {
+  animation: modal-stagger-in 440ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.modal-stagger-3 {
+  animation: modal-stagger-in 460ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+}
+
+@keyframes work-card-in {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0px);
+  }
+}
+
+@keyframes modal-switch-next {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}
+
+@keyframes modal-switch-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}
+
+.work-card-enter {
+  animation: work-card-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.modal-switch-next {
+  animation: modal-switch-next 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.modal-switch-prev {
+  animation: modal-switch-prev 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lightbox-enter {
+  animation: lightbox-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ==========================================================================
+   Daily Stack Marquee & Sticky Project Panel Transitions (from v5 -> v4)
+   ========================================================================== */
+
+@keyframes tech-row {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes tech-row-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-mask {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+.marquee-half {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.625rem;
+  padding-right: 0.625rem;
+}
+
+.animate-tech-row {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: tech-row var(--marquee-duration, 46s) linear infinite;
+}
+
+.animate-tech-row-reverse {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: tech-row-reverse var(--marquee-duration, 50s) linear infinite;
+}
+
+.marquee-group:hover .animate-tech-row,
+.marquee-group:hover .animate-tech-row-reverse {
+  animation-play-state: paused;
+}
+
+@keyframes sticky-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sticky-panel-in {
+  animation: sticky-panel-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-tech-row,
+  .animate-tech-row-reverse,
+  .animate-sticky-panel-in,
+  .work-card-enter,
+  .modal-switch-next,
+  .modal-switch-prev,
+  .modal-backdrop-enter,
+  .modal-backdrop-exit,
+  .modal-sheet-enter,
+  .modal-sheet-exit,
+  .modal-hero-settle,
+  .modal-stagger-1,
+  .modal-stagger-2,
+  .modal-stagger-3,
+  .lightbox-enter {
+    animation: none !important;
+    filter: none !important;
+  }
+
+  [data-enter] {
+    animation: none !important;
+    filter: none !important;
+  }
+
+  .blur-reveal {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .animate-float-star,
+  .animate-float-bolt {
+    animation: none !important;
+  }
+
+  .rolling-char {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .slant-card {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+@media print {
+  .paper-grain,
+  header {
+    display: none !important;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+  }
+}
