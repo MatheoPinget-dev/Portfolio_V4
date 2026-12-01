@@ -59,6 +59,7 @@ export interface Certification {
   issuer: string;
   date: string;
   badgeUrl?: string;
+  credentialUrl?: string;
 }
 
 export interface PassionItem {

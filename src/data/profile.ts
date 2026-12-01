@@ -29,12 +29,12 @@ export const VERIFIED_METRICS = {
     { value: '205s → 35s', label: 'Interruption BGP primaire' },
     { value: '1h → 7 min', label: 'Démantèlement VM automatisé' },
     { value: '21 dépôts', label: 'Gouvernés via Terraform GitOps' },
-    { value: '7', label: 'Certifications Cloud & Sécurité' },
+    { value: '8', label: 'Certifications (Cloud, Sécurité & TOEIC)' },
   ],
   en: [
     { value: '205s → 35s', label: 'Primary BGP failover downtime' },
     { value: '1h → 7 min', label: 'Automated VM unbuild pipeline' },
     { value: '21 repos', label: 'Governed via Terraform GitOps' },
-    { value: '7', label: 'Cloud & Security certifications' },
+    { value: '8', label: 'Certifications (Cloud, Security & TOEIC)' },
   ],
 } as const;

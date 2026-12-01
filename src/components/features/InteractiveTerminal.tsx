@@ -121,7 +121,18 @@ export function InteractiveTerminal() {
             {CERTIFICATIONS.map((cert) => (
               <div key={cert.name} className="flex flex-wrap gap-2">
                 <span className="text-[#FAF7F3] font-semibold">{cert.shortCode}</span>
-                <span className="text-[#FAF7F3]/85">{cert.name}</span>
+                {cert.credentialUrl ? (
+                  <a
+                    href={cert.credentialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#FAF7F3]/90 underline underline-offset-4 hover:text-white"
+                  >
+                    {cert.name}
+                  </a>
+                ) : (
+                  <span className="text-[#FAF7F3]/85">{cert.name}</span>
+                )}
                 <span className="text-[#FAF7F3]/50 tabular-nums">({cert.date})</span>
               </div>
             ))}
