@@ -135,6 +135,8 @@ export interface LocaleDictionary {
     subtitle: string;
     downloadFr: string;
     downloadEn: string;
+    downloadTex: string;
+    generatingPdf: string;
     print: string;
     credly: string;
     sections: {
@@ -427,9 +429,12 @@ export const CONTENT: Record<Lang, LocaleDictionary> = {
       back: "Retour à l'accueil",
       eyebrow: 'CURRICULUM VITAE',
       title: 'Mathéo Pinget — Ingénieur DevOps',
-      subtitle: 'Parcours détaillé, certifications, terminal interactif et versions PDF ATS.',
+      subtitle:
+        'Parcours détaillé, certifications, terminal interactif et CV PDF ATS / LaTeX générés à la volée.',
       downloadFr: 'Télécharger CV (FR)',
       downloadEn: 'Télécharger CV (EN)',
+      downloadTex: 'Source LaTeX (.tex)',
+      generatingPdf: 'Génération…',
       print: 'Imprimer',
       credly: 'Vérifier sur Credly',
       sections: {
@@ -720,9 +725,12 @@ export const CONTENT: Record<Lang, LocaleDictionary> = {
       back: 'Back to Home',
       eyebrow: 'CURRICULUM VITAE',
       title: 'Mathéo Pinget — DevOps Engineer',
-      subtitle: 'Complete career log, certifications, interactive CLI, and ATS-ready PDF downloads.',
+      subtitle:
+        'Complete career log, certifications, interactive CLI, and on-the-fly ATS PDF / LaTeX resume generation.',
       downloadFr: 'Download CV (FR)',
       downloadEn: 'Download CV (EN)',
+      downloadTex: 'LaTeX Source (.tex)',
+      generatingPdf: 'Generating…',
       print: 'Print',
       credly: 'Verify on Credly',
       sections: {
