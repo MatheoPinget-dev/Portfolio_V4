@@ -19,8 +19,8 @@ export function Footer() {
   return (
     <footer className="bg-[#111111] text-[#FAF7F3] pt-20 sm:pt-28 overflow-hidden">
       <div className="max-w-[1220px] mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 sm:pb-24">
-          <div className="md:col-span-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,1.02fr)_minmax(0,1fr)] gap-10 lg:gap-10 pb-16 sm:pb-24">
+          <div className="md:col-span-2 lg:col-span-1 min-w-0">
             <BlurReveal>
               <h2 className="text-4xl sm:text-5xl lg:text-[64px] font-semibold leading-[0.98] tracking-[-0.025em] text-[#FAF7F3]">
                 {footer.headlineLine1}
@@ -32,7 +32,7 @@ export function Footer() {
             </BlurReveal>
           </div>
 
-          <div className="md:col-span-4 space-y-5">
+          <div className="min-w-0 space-y-5">
             <BlurReveal delay={80}>
               <h4 className="text-xl sm:text-[24px] font-medium tracking-[-0.02em] text-[#FAF7F3]">
                 {footer.quickLinksTitle}
@@ -93,7 +93,7 @@ export function Footer() {
             </BlurReveal>
           </div>
 
-          <div className="md:col-span-3 space-y-4">
+          <div className="min-w-0 space-y-4">
             <BlurReveal delay={160}>
               <h4 className="text-xl sm:text-[24px] font-medium tracking-[-0.02em] text-[#FAF7F3]">
                 {footer.contactTitle}
@@ -108,7 +108,7 @@ export function Footer() {
                   </a>
                 </p>
                 <p className="text-sm text-[#FAF7F3]/65 tabular-nums">{PROFILE.phone}</p>
-                <p className="text-sm text-[#FAF7F3]/65">{PROFILE.location}</p>
+                <p className="text-sm text-[#FAF7F3]/65 sm:whitespace-nowrap">{PROFILE.location}</p>
               </div>
             </BlurReveal>
           </div>

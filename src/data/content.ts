@@ -200,7 +200,7 @@ export const CONTENT: Record<Lang, LocaleDictionary> = {
       paragraph1:
         'Alternant chez Orange Business et futur ingénieur CESI (2027), j’industrialise des infrastructures Cloud sécurisées, auditables et reproductibles avec Terraform, Ansible, Docker et GitLab CI.',
       paragraph2:
-        'En production : bascules BGP ramenées de 205s à 35s, démantèlement de VMs automatisé de 1h à 7 min, secrets Zero Trust sous HashiCorp Vault et 7 certifications Cloud & Sécurité vérifiées.',
+        'En production : bascules BGP ramenées de 205s à 35s, démantèlement de VMs automatisé de 1h à 7 min, secrets Zero Trust sous HashiCorp Vault, 7 certifications Cloud & Sécurité vérifiées et TOEIC validé (B2).',
       ctaCalendar: 'Prendre RDV',
       ctaCv: 'Voir le CV',
     },
@@ -350,7 +350,7 @@ export const CONTENT: Record<Lang, LocaleDictionary> = {
       certCardMeta: 'Arc lémanique · GE / VD',
       certCardTitle: 'Disponibilité Suisse Romande',
       certCardDesc:
-        'Mobilité immédiate sur Genève, Lausanne et le canton de Vaud (présentiel ou hybride). Français natif, anglais technique B2.',
+        'Mobilité immédiate sur Genève, Lausanne et le canton de Vaud (présentiel ou hybride). Français natif, anglais professionnel — TOEIC validé (B2, nov. 2026).',
       eduCardMeta: '2018 – 2027 · Ingénierie',
       eduCardTitle: 'Formation & Terrain',
       eduCardDesc:
@@ -361,11 +361,12 @@ export const CONTENT: Record<Lang, LocaleDictionary> = {
     certificationsSection: {
       title: 'Certifications',
       subtitle:
-        '7 certifications Cloud, Infrastructure as Code et Cybersécurité vérifiées — alignées avec les standards d’ingénierie et de sécurité suisses.',
+        '7 certifications Cloud, IaC & Cybersécurité vérifiables en un clic (Credly & Microsoft Learn) et TOEIC validé niveau B2.',
       verifyAll: 'Vérifier sur Credly',
-      credlySummaryLabel: 'Registre officiel Credly',
-      credlySummaryCount: '7 / 7 vérifiées',
-      credlySummaryDesc: 'AWS · Microsoft Azure · HashiCorp Terraform & Vault · Fortinet NSE',
+      credlySummaryLabel: 'Registre officiel & vérifications directes',
+      credlySummaryCount: '8 certifications validées',
+      credlySummaryDesc:
+        'AWS · Microsoft Azure · HashiCorp Terraform & Vault · Fortinet NSE · TOEIC B2 (Nov. 2026)',
     },
     contact: {
       title: 'Discutons.',
@@ -396,7 +397,7 @@ export const CONTENT: Record<Lang, LocaleDictionary> = {
         skills: 'Lister les 8 domaines techniques',
         projects: 'Afficher les projets clés',
         experience: 'Consulter le journal de parcours',
-        certs: 'Lister les 7 certifications',
+        certs: 'Lister les 8 certifications (Cloud, Sécurité & TOEIC)',
         contact: 'Canaux de contact directs',
         work: 'Ouvrir la galerie des 19 projets',
         clear: 'Effacer le terminal',
@@ -443,7 +444,7 @@ export const CONTENT: Record<Lang, LocaleDictionary> = {
         langFr: 'Français',
         langEn: 'Anglais',
         langNative: 'Natif',
-        langTech: 'Technique (B2)',
+        langTech: 'B2 · TOEIC validé (Nov. 2026)',
       },
     },
     footer: {
@@ -492,7 +493,7 @@ export const CONTENT: Record<Lang, LocaleDictionary> = {
       paragraph1:
         'DevOps apprentice at Orange Business and 2027 engineering graduate (CESI), I industrialize secure, auditable, and reproducible Cloud infrastructures with Terraform, Ansible, Docker, and GitLab CI.',
       paragraph2:
-        'Production reliability track record: BGP failover cut from 205s to 35s, automated VM decommissioning reduced from 1h to 7 min, Zero Trust secrets with HashiCorp Vault, and 7 verified Cloud & Security certifications.',
+        'Production reliability track record: BGP failover cut from 205s to 35s, automated VM decommissioning reduced from 1h to 7 min, Zero Trust secrets with HashiCorp Vault, 7 verified Cloud & Security certifications and TOEIC B2 validation.',
       ctaCalendar: 'Book an interview',
       ctaCv: 'View Resume',
     },
@@ -642,7 +643,7 @@ export const CONTENT: Record<Lang, LocaleDictionary> = {
       certCardMeta: 'Lake Geneva · GE / VD',
       certCardTitle: 'Swiss Romande Availability',
       certCardDesc:
-        'Immediate mobility across Geneva, Lausanne, and Vaud (on-site or hybrid). Native French, fluent technical English (B2).',
+        'Immediate mobility across Geneva, Lausanne, and Vaud (on-site or hybrid). Native French, professional English — TOEIC certified (B2, Nov. 2026).',
       eduCardMeta: '2018 – 2027 · Engineering',
       eduCardTitle: 'Education & Field',
       eduCardDesc:
@@ -653,11 +654,12 @@ export const CONTENT: Record<Lang, LocaleDictionary> = {
     certificationsSection: {
       title: 'Certifications',
       subtitle:
-        '7 verified Cloud, Infrastructure as Code, and Cybersecurity certifications — aligned with Swiss enterprise security and reliability standards.',
+        '7 Cloud, IaC & Cybersecurity certifications with direct verification links (Credly & Microsoft Learn) plus TOEIC B2 certification.',
       verifyAll: 'Verify on Credly',
-      credlySummaryLabel: 'Official Credly Registry',
-      credlySummaryCount: '7 / 7 verified',
-      credlySummaryDesc: 'AWS · Microsoft Azure · HashiCorp Terraform & Vault · Fortinet NSE',
+      credlySummaryLabel: 'Official Registry & Direct Verification',
+      credlySummaryCount: '8 verified credentials',
+      credlySummaryDesc:
+        'AWS · Microsoft Azure · HashiCorp Terraform & Vault · Fortinet NSE · TOEIC B2 (Nov. 2026)',
     },
     contact: {
       title: 'Let’s talk.',
@@ -688,7 +690,7 @@ export const CONTENT: Record<Lang, LocaleDictionary> = {
         skills: 'List all 8 technical domains',
         projects: 'Query key engineering projects',
         experience: 'Inspect career logs and internships',
-        certs: 'List all 7 verified certifications',
+        certs: 'List all 8 credentials (Cloud, Security & TOEIC)',
         contact: 'Open direct contact channels',
         work: 'Open all 19 projects gallery',
         clear: 'Clear terminal buffer',
@@ -735,7 +737,7 @@ export const CONTENT: Record<Lang, LocaleDictionary> = {
         langFr: 'French',
         langEn: 'English',
         langNative: 'Native',
-        langTech: 'Technical (B2)',
+        langTech: 'B2 · TOEIC Certified (Nov. 2026)',
       },
     },
     footer: {

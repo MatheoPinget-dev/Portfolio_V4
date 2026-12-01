@@ -22,6 +22,17 @@ import type { Certification } from '@/types';
 function CertBadge({ cert }: { cert: Certification }) {
   const [imgFailed, setImgFailed] = useState(false);
 
+  if (!cert.badgeUrl && cert.shortCode === 'TOEIC') {
+    return (
+      <div className="w-10 h-10 shrink-0 rounded-[8px] border border-[#111111]/12 bg-[#FAF7F3] flex flex-col items-center justify-center leading-none text-[#111111]">
+        <span className="font-mono text-xs font-bold">B2</span>
+        <span className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.08em] text-[#111111]/60">
+          ETS
+        </span>
+      </div>
+    );
+  }
+
   if (!cert.badgeUrl || imgFailed) {
     return (
       <div className="w-10 h-10 shrink-0 rounded-[8px] border border-[#111111]/12 bg-[#FAF7F3] flex items-center justify-center text-[#111111]">
@@ -246,22 +257,48 @@ export function CVView() {
                 </a>
               </div>
               <ul className="space-y-3">
-                {CERTIFICATIONS.map((cert) => (
-                  <li
-                    key={cert.name}
-                    className="flex items-center gap-3 pb-3 border-b border-[#111111]/10 last:border-b-0 last:pb-0"
-                  >
-                    <CertBadge cert={cert} />
-                    <div className="min-w-0">
-                      <p className="text-xs font-semibold text-[#111111] leading-snug">
-                        {cert.name}
-                      </p>
-                      <p className="mt-0.5 text-[11px] text-[#111111]/60 tabular-nums">
-                        {cert.issuer} · {cert.date}
-                      </p>
-                    </div>
-                  </li>
-                ))}
+                {CERTIFICATIONS.map((cert) => {
+                  const rowInner = (
+                    <>
+                      <CertBadge cert={cert} />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-semibold text-[#111111] leading-snug group-hover:underline">
+                          {cert.name}
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-[#111111]/60 tabular-nums">
+                          {cert.issuer} · {cert.date}
+                        </p>
+                      </div>
+                      {cert.credentialUrl && (
+                        <ExternalLink
+                          size={13}
+                          aria-hidden="true"
+                          className="shrink-0 text-[#111111]/40 group-hover:text-[#111111] transition-colors"
+                        />
+                      )}
+                    </>
+                  );
+
+                  return (
+                    <li
+                      key={cert.name}
+                      className="pb-3 border-b border-[#111111]/10 last:border-b-0 last:pb-0"
+                    >
+                      {cert.credentialUrl ? (
+                        <a
+                          href={cert.credentialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group flex items-center gap-3 rounded-[6px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+                        >
+                          {rowInner}
+                        </a>
+                      ) : (
+                        <div className="flex items-center gap-3">{rowInner}</div>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </section>
 
