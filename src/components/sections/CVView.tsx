@@ -10,7 +10,6 @@ import {
   Mail,
   MapPin,
   Phone,
-  Printer,
   ShieldCheck,
 } from 'lucide-react';
 import { InteractiveTerminal } from '@/components/features/InteractiveTerminal';
@@ -117,14 +116,6 @@ export function CVView() {
             >
               <FileCode2 size={15} aria-hidden="true" />
               <span>{cv.downloadTex}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-[10px] border border-[#111111]/20 bg-white text-[#111111] text-sm font-medium hover:border-[#111111] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
-            >
-              <Printer size={15} aria-hidden="true" />
-              <span>{cv.print}</span>
             </button>
           </div>
         </div>

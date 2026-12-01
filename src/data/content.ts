@@ -137,7 +137,6 @@ export interface LocaleDictionary {
     downloadEn: string;
     downloadTex: string;
     generatingPdf: string;
-    print: string;
     credly: string;
     sections: {
       profile: string;
@@ -435,7 +434,6 @@ export const CONTENT: Record<Lang, LocaleDictionary> = {
       downloadEn: 'Télécharger CV (EN)',
       downloadTex: 'Source LaTeX (.tex)',
       generatingPdf: 'Génération…',
-      print: 'Imprimer',
       credly: 'Vérifier sur Credly',
       sections: {
         profile: 'Profil',
@@ -731,7 +729,6 @@ export const CONTENT: Record<Lang, LocaleDictionary> = {
       downloadEn: 'Download CV (EN)',
       downloadTex: 'LaTeX Source (.tex)',
       generatingPdf: 'Generating…',
-      print: 'Print',
       credly: 'Verify on Credly',
       sections: {
         profile: 'Profile',
